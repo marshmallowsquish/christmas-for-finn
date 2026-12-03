@@ -150,6 +150,44 @@ body {
     gap: 5rem;
   }
 
+  #gamepad {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    position: absolute;
+    right: 10%;
+    bottom: 35%;
+
+  }
+
+  #gamepad button {
+    background-color: hsla(0, 0%, 100%, 0.5);
+    width: 7rem;
+    height: 7rem;
+    border: 1px solid white;
+    border-radius: 50%;
+    place-self: center;
+  }
+
+  #up {
+    grid-column: 2 / 3;
+  }
+
+  #left {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+  }
+
+  #right {
+    grid-column: 3;
+    grid-row: 2 / 3;
+  }
+
+  #down {
+    grid-column: 2 / 3;
+    grid-row: 3;
+  }
+
 /*
    #top-border {
     height: 4rem;

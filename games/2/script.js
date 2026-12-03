@@ -272,6 +272,21 @@ const GAME = {
     this.board.height = this.board.rowCount * this.board.tileSize;
     this.context = this.board.getContext("2d");
   },
+  makeGamepadFunctional: function() {
+    const upButton = document.getElementById("up");
+    const leftButton = document.getElementById("left");
+    const rightButton = document.getElementById("right");
+    const downButton = document.getElementById("down");
+
+    upButton.addEventListener("touchstart", go);
+    leftButton.addEventListener("touchstart", go);
+    rightButton.addEventListener("touchstart", go);
+    downButton.addEventListener("touchstart", go);
+
+    function go(e) {
+      console.log(e.target.id);
+    }
+  },
   createBoard: function() {
     //create board canvas
     let gameContainer = document.getElementById("game-container");
@@ -284,9 +299,11 @@ const GAME = {
     //declare event listeners and values
     document.addEventListener("keydown", this.moveAnimal);
     document.addEventListener("keyup", this.stopAnimal);
+    this.makeGamepadFunctional();
     this.declareValues();
 
     this.board.style.backgroundColor = "hsla(0, 0%, 100%, 0.5)";
+    document.getElementById("gamepad").classList.toggle("inactive");
 
     this.update();
   },
