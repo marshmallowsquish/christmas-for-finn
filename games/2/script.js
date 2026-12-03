@@ -397,9 +397,6 @@ const GAME = {
   }
 }
 
-document.querySelector("body").addEventListener("click", () => {
-  document.documentElement.requestFullscreen();
-})
 SELECTION_SCREENS.activateScreen("cover"); 
 COVER_OPTIONS_MENU.createGrid();
 COVER_OPTIONS_MENU.addButtonFunctionality();
