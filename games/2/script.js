@@ -66,10 +66,46 @@ const COVER_OPTIONS_MENU = {
         } else {
           let bookColor = document.getElementById("cover-image").classList
           let bookBorder = document.getElementsByClassName("book-border");
+          let pageCenter = document.getElementById("page-center");
         
           for (let i = 0; i < 4; i++) {
             bookBorder[i].classList.add(bookColor);
           }
+       
+          if (bookColor.value === "red" || bookColor.value === "green") {
+            pageCenter.style.borderLeft = `1rem solid dark${bookColor.value}`;
+            pageCenter.style.borderRight = `1rem solid dark${bookColor.value}`;
+          } else if (bookColor.value === "pink") {
+            pageCenter.style.borderLeft = `1rem solid hsl(318, 37%, 50%)`;
+            pageCenter.style.borderRight = `1rem solid hsl(318, 37%, 50%)`;
+          } else if (bookColor.value === "orange") {
+            pageCenter.style.borderLeft = `1rem solid hsl(27, 83%, 39%)`;
+            pageCenter.style.borderRight = `1rem solid hsl(27, 83%, 39%)`;
+          } else if (bookColor.value === "yellow") {
+            pageCenter.style.borderLeft = `1rem solid hsl(44, 51%, 47%)`;
+            pageCenter.style.borderRight = `1rem solid hsl(44, 51%, 47%)`;
+          } else if (bookColor.value === "blue") {
+            pageCenter.style.borderLeft = `1rem solid hsl(198, 100%, 27%)`;
+            pageCenter.style.borderRight = `1rem solid hsl(198, 100%, 27%)`;
+          } else if (bookColor.value === "indigo") {
+            pageCenter.style.borderLeft = `1rem solid hsl(249, 58%, 37%)`;
+            pageCenter.style.borderRight = `1rem solid hsl(249, 58%, 37%)`;
+          } else if (bookColor.value === "purple") {
+            pageCenter.style.borderLeft = `1rem solid hsl(290, 36%, 35%)`;
+            pageCenter.style.borderRight = `1rem solid hsl(290, 36%, 35%)`;
+          } else if (bookColor.value === "white") {
+            pageCenter.style.borderLeft = `1rem solid hsl(0, 0%, 75%)`;
+            pageCenter.style.borderRight = `1rem solid hsl(0, 0%, 75%)`;
+          } else if (bookColor.value === "grey") {
+            pageCenter.style.borderLeft = `1rem solid hsl(0, 0%, 30%)`;
+            pageCenter.style.borderRight = `1rem solid hsl(0, 0%, 30%)`;
+          } else if (bookColor.value === "black") {
+            pageCenter.style.borderLeft = `1rem solid hsl(0, 0%, 0%)`;
+            pageCenter.style.borderRight = `1rem solid hsl(0, 0%, 0%)`;
+          } else if (bookColor.value === "brown") {
+            pageCenter.style.borderLeft = `1rem solid hsl(21, 47%, 29%)`;
+            pageCenter.style.borderRight = `1rem solid hsl(21, 47%, 29%)`;
+          } 
   
           SELECTION_SCREENS.activateScreen("page");
         }
@@ -406,7 +442,6 @@ COVER_OPTIONS_MENU.displayPage("color");
    /*
     next steps:
     -increase number of items to match rocks (35)
-    -fix slow loading of page image
 
     -allow player to push items
     -prevent collisions between items
