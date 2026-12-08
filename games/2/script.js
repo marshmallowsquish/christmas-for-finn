@@ -314,14 +314,20 @@ const GAME = {
     const rightButton = document.getElementById("right");
     const downButton = document.getElementById("down");
 
-    upButton.addEventListener("touchstart", go);
-    leftButton.addEventListener("touchstart", go);
-    rightButton.addEventListener("touchstart", go);
-    downButton.addEventListener("touchstart", go);
+    upButton.addEventListener("pointerdown", go);
+    leftButton.addEventListener("pointerdown", go);
+    rightButton.addEventListener("pointerdown", go);
+    downButton.addEventListener("pointerdown", go);
 
     function go(e) {
-      console.log(e.target.id);
+      let direction = e.target.id;
+      GAME.updateVelocity(direction);
     }
+
+    upButton.addEventListener("pointerup", GAME.stopAnimal);
+    leftButton.addEventListener("pointerup", GAME.stopAnimal);
+    rightButton.addEventListener("pointerup", GAME.stopAnimal);
+    downButton.addEventListener("pointerup", GAME.stopAnimal);
   },
   createBoard: function() {
     //create board canvas
