@@ -100,6 +100,21 @@ const INIT = {
         INIT.playMusic(leaves[i]);
       })
     }
+
+    //make totoros clickable
+    let totoro = document.getElementsByClassName("totoro");
+
+    for (let i = 0; i < totoro.length; i++) {
+      totoro[i].addEventListener("click", function() {
+        let number = this.getAttribute("id").split("-")[1];
+        let index = number - 1;
+        let currentLeaf = leaves[index];
+
+        currentLeaf.classList.toggle("activated");
+        INIT.animateLeaf(currentLeaf);
+        INIT.playMusic(currentLeaf);
+      })
+    }
   },
   animateLeaf: function(leaf) {
     //animate totoro
