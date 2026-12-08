@@ -1,0 +1,9 @@
+{
+    "icons": [
+        {
+            "src": "./img/christmas-for-finn.jpg",
+            "sizes": "any",
+            "type": "image/jpg+xml"
+        }
+    ]
+}
