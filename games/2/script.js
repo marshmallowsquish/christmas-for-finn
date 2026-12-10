@@ -320,7 +320,7 @@ const GAME = {
     downButton.addEventListener("pointerdown", go);
 
     function go(e) {
-      let direction = e.target.id;
+      let direction = e.currentTarget.id;
       GAME.updateVelocity(direction);
     }
 
@@ -328,6 +328,10 @@ const GAME = {
     leftButton.addEventListener("pointerup", GAME.stopAnimal);
     rightButton.addEventListener("pointerup", GAME.stopAnimal);
     downButton.addEventListener("pointerup", GAME.stopAnimal);
+    upButton.addEventListener("pointerleave", GAME.stopAnimal);
+    leftButton.addEventListener("pointerleave", GAME.stopAnimal);
+    rightButton.addEventListener("pointerleave", GAME.stopAnimal);
+    downButton.addEventListener("pointerleave", GAME.stopAnimal);
   },
   createBoard: function() {
     //create board canvas
