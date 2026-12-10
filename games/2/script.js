@@ -332,6 +332,16 @@ const GAME = {
     leftButton.addEventListener("pointerleave", GAME.stopAnimal);
     rightButton.addEventListener("pointerleave", GAME.stopAnimal);
     downButton.addEventListener("pointerleave", GAME.stopAnimal);
+
+    //prevent right-clicking on browser touchpad
+    document.addEventListener('contextmenu', preventRightClick);
+
+    function preventRightClick(e) {
+      console.log(e.pointerType);
+      if (e.pointerType === "touch") {
+        e.preventDefault()
+      }
+    }
   },
   createBoard: function() {
     //create board canvas
