@@ -50,7 +50,7 @@ body {
       height: auto;
       width: 100%;
       max-width: 20%;
-      position: fixed;
+      position: absolute;
       z-index: 1;
     }
 
