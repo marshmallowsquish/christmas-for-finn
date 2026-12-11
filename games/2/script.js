@@ -260,6 +260,8 @@ const PAGE_OPTIONS_MENU = {
 const GAME = {
   gameStarted: false,
   declareValues: function() {
+    this.destinationReached = false;
+
     //time of day
     this.timeSelection = document.getElementById("story-time").textContent;
 
@@ -280,6 +282,8 @@ const GAME = {
     this.destination.selection = document.getElementById("story-destination").textContent;
     this.destination.x = 600;
     this.destination.y = Math.floor(Math.random() * 13) * 50;
+    this.destination.width = 150;
+    this.destination.height = 150;
     this.destination.image = new Image();
     this.destination.image.src = `./img/page/${this.destination.selection}.png`
 
@@ -337,7 +341,6 @@ const GAME = {
     document.addEventListener('contextmenu', preventRightClick);
 
     function preventRightClick(e) {
-      console.log(e.pointerType);
       if (e.pointerType === "touch") {
         e.preventDefault()
       }
@@ -372,7 +375,7 @@ const GAME = {
     this.context.clearRect(0, 0, this.board.width, this.board.height);
 
     this.context.drawImage(this.animal.image, this.animal.x, this.animal.y, this.animal.width, this.animal.height);
-    this.context.drawImage(this.destination.image, this.destination.x, this.destination.y, 150, 150);
+    this.context.drawImage(this.destination.image, this.destination.x, this.destination.y, this.destination.width, this.destination.height);
     for (let i = 0; i < this.itemCount; i++) {
       this.context.drawImage(this.items[i].image, this.items[i].x, this.items[i].y, this.items[i].width, this.items[i].height);
     }
@@ -410,6 +413,22 @@ const GAME = {
             this.items[i].y = (Math.floor(Math.random() * 14) * 50) + 50;
           }
         }
+      }
+    }
+
+    //check animal +  destination collision
+    if (!this.destinationReached) {
+      if (this.collision(this.animal, this.destination)) {
+        this.destinationReached = true;
+        
+        //stop animal
+        this.animal.x -= this.animal.velocityX;
+        this.animal.y -= this.animal.velocityY;
+
+        //celebratory fireworks
+
+        //prompt message
+        document.getElementById("completion-message").showModal();
       }
     }
   },

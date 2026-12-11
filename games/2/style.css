@@ -264,6 +264,19 @@ body {
     z-index: 2;
   }
 
+  #completion-message {
+    width: 25rem;
+    height: 15rem;
+    padding: 1rem;
+    margin: auto;
+    position: fixed;
+    inset: 0;
+    &[open] {
+      background-color: hsl(60, 1%, 81%);
+      text-align: center;
+    } 
+  }
+
 .inactive {
   display: none !important;
 }
