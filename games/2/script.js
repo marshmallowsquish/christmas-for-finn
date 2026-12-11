@@ -436,6 +436,7 @@ const GAME = {
         //celebratory fireworks
 
         //prompt message
+        document.getElementById("completion-message").classList.add(`${this.timeSelection}`);
         document.getElementById("completion-message").showModal();
       }
     }

@@ -265,20 +265,58 @@ body {
   }
 
   #completion-message {
-    width: 25rem;
     height: 15rem;
     padding: 1rem;
     margin: auto;
     position: fixed;
     inset: 0;
     &[open] {
-      background-color: hsl(60, 1%, 81%);
       text-align: center;
+      border-radius: 5%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
     } 
+  }
+
+  dialog h1 {
+    font-size: 4rem;
+  }
+
+  dialog button {
+    font-size: 2rem;
+    padding: 0.5rem;
+    margin: 1rem;
+    border-radius: 10%;
   }
 
 .inactive {
   display: none !important;
+}
+
+.morning {
+  color: hsl(220, 40%, 50%);
+  background-color: hsl(60, 100%, 85%);
+  border-color: hsl(220, 40%, 50%);
+}
+
+.afternoon {
+  color: hsl(220, 100%, 20%);
+  background-color: hsl(220, 40%, 65%);
+  border-color: hsl(220, 100%, 20%);
+}
+
+.evening {
+  color: hsl(27, 55%, 75%);
+  background-color: hsl(25, 90%, 40%);
+  border-color: hsl(27, 55%, 75%);
+}
+
+.night {
+  color: hsl(60, 100%, 85%);;
+  background-color: hsl(235, 100%, 15%);
+  border-color: hsl(60, 100%, 85%);;
 }
 
 .pink {
