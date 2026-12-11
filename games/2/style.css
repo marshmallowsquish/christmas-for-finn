@@ -182,7 +182,7 @@ body {
   }
 
   #gamepad i {
-    color: hsl(0, 0%, 70%);
+    color: hsla(0, 0%, 0%, 0.5);
     font-size: 4rem;
   }
 

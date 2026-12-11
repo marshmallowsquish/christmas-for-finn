@@ -346,6 +346,13 @@ const GAME = {
       }
     }
   },
+  makeDialogButtonsFunctional: function() {
+    let newButton = document.getElementById("new-story");
+    let exploreButton = document.getElementById("keep-exploring");
+
+    newButton.addEventListener("click", e => location.reload());
+    exploreButton.addEventListener("click", e => document.getElementById("completion-message").close());
+  },
   createBoard: function() {
     //create board canvas
     let gameContainer = document.getElementById("game-container");
@@ -359,6 +366,7 @@ const GAME = {
     document.addEventListener("keydown", this.moveAnimal);
     document.addEventListener("keyup", this.stopAnimal);
     this.makeGamepadFunctional();
+    this.makeDialogButtonsFunctional();
     this.declareValues();
 
     this.board.style.backgroundColor = "hsla(0, 0%, 100%, 0.5)";
@@ -420,7 +428,7 @@ const GAME = {
     if (!this.destinationReached) {
       if (this.collision(this.animal, this.destination)) {
         this.destinationReached = true;
-        
+
         //stop animal
         this.animal.x -= this.animal.velocityX;
         this.animal.y -= this.animal.velocityY;
