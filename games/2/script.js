@@ -354,6 +354,10 @@ const GAME = {
     exploreButton.addEventListener("click", e => document.getElementById("completion-message").close());
   },
   createBoard: function() {
+    //change page-center positioning to center board
+    let pageCenter = document.getElementById("page-center");
+    pageCenter.style.justifyContent = "center";
+
     //create board canvas
     let gameContainer = document.getElementById("game-container");
     
