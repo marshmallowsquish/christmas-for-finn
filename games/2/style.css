@@ -29,7 +29,7 @@ body {
 }
 
 #cover-screen {
-  height: 100vh;
+  height: 100dvh;
   padding: 1.5rem;
   display: grid;
   grid-template-columns: 1fr 1fr;
