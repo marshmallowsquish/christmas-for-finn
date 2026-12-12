@@ -125,7 +125,7 @@ body {
   height: 100dvh;
   width: 100dvw;
   display: grid;
-  grid-template-columns: 1fr 20fr 1fr;
+  grid-template-columns: minmax(0, 1fr) 20fr minmax(0, 1fr);
   grid-template-rows: 1fr 50fr 1fr;
 }
 
@@ -150,6 +150,12 @@ body {
   #top-border,
   #bottom-border {
     grid-column: 1 / 4;
+  }
+
+  #right-border,
+  #left-border {
+    min-width: 0;
+    min-height: 0;
   }
 
   #page-center {
@@ -245,6 +251,7 @@ body {
   }
 
   #page-options-container div {
+    text-align: center;
     display: flex;
     flex-direction: column;
     justify-content: center;
