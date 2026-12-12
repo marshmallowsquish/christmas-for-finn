@@ -125,6 +125,7 @@ body {
   height: 100dvh;
   width: 100dvw;
   display: grid;
+  grid-template-columns: 1fr 20fr 1fr;
   grid-template-rows: 1fr 50fr 1fr;
 }
 
@@ -139,11 +140,6 @@ body {
   z-index: 1;
 }
 
-#flex-center {
-  display: flex;
-  justify-content: stretch;
-}
-
   #top-border,
   #bottom-border,
   #right-border,
@@ -156,18 +152,10 @@ body {
     grid-column: 1 / 4;
   }
 
-  #right-border,
-  #left-border {
-    flex-basis: 2%;
-    flex-shrink: 1;
-  }
-
   #page-center {
     padding: 2rem;
     border-left: 1rem solid darkred;
     border-right: 1rem solid darkred;
-    flex-basis: 96%;
-    flex-grow: 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
