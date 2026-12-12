@@ -311,6 +311,8 @@ const GAME = {
     this.board.width = this.board.columnCount * this.board.tileSize;
     this.board.height = this.board.rowCount * this.board.tileSize;
     this.context = this.board.getContext("2d");
+
+    this.currentDirection = "none";
   },
   makeGamepadFunctional: function() {
     const upButton = document.getElementById("up");
@@ -448,17 +450,25 @@ const GAME = {
   moveAnimal: function(e) {
     if (e.code === "ArrowUp" || e.code === "KeyW") {
       GAME.updateVelocity("up");
+      GAME.currentDirection = "up";
     } else if (e.code === "ArrowDown" || e.code === "KeyS") {
       GAME.updateVelocity("down");
+      GAME.currentDirection = "down";
     } else if (e.code === "ArrowLeft" || e.code === "KeyA") {
       GAME.updateVelocity("left");
+      GAME.currentDirection = "left";
     } else if (e.code === "ArrowRight" || e.code === "KeyD") {
       GAME.updateVelocity("right");
+      GAME.currentDirection = "right";
     } 
   },
-  stopAnimal: function() {
-    GAME.animal.velocityX = 0;
-    GAME.animal.velocityY = 0;
+  stopAnimal: function(e) {
+    console.log(e.code.split("row")[1].toLowerCase());
+    console.log(GAME.currentDirection);
+    if (e.code.split("row")[1].toLowerCase() === GAME.currentDirection) {
+      GAME.animal.velocityX = 0;
+      GAME.animal.velocityY = 0;
+    }
   },
   updateVelocity: function(direction) {
     this.gameStarted = true;
