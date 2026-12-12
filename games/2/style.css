@@ -181,6 +181,10 @@ body {
     place-self: center;
   }
 
+  #gamepad button:active {
+    background-color: hsla(0, 0%, 70%, 0.5);
+  }
+
   #gamepad i {
     color: hsla(0, 0%, 0%, 0.5);
     font-size: 4rem;
@@ -288,8 +292,18 @@ body {
     font-size: 2rem;
     padding: 0.5rem;
     margin: 1rem;
+    border: 0.5rem white double;
     border-radius: 10%;
   }
+
+  dialog button:hover {
+    border: 0.5rem white outset;
+  }
+
+  dialog button:active {
+    border: 0.5rem white inset;
+  }
+
 
 .inactive {
   display: none !important;
