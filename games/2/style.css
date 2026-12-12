@@ -125,7 +125,6 @@ body {
   height: 100dvh;
   width: 100dvw;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 20fr minmax(0, 1fr);
   grid-template-rows: 1fr 50fr 1fr;
 }
 
@@ -138,6 +137,11 @@ body {
   left: 50%;
   transform: translate(-50%, 0%);
   z-index: 1;
+}
+
+#flex-center {
+  display: flex;
+  justify-content: stretch;
 }
 
   #top-border,
@@ -154,18 +158,61 @@ body {
 
   #right-border,
   #left-border {
-    min-width: 0;
-    min-height: 0;
+    flex-basis: 2%;
+    flex-shrink: 1;
   }
 
   #page-center {
     padding: 2rem;
     border-left: 1rem solid darkred;
     border-right: 1rem solid darkred;
+    flex-basis: 96%;
+    flex-grow: 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
+  }
+
+  #story-container p {
+    color: hsl(0, 0%, 15%);
+    font-size: 4.5rem;
+  }
+
+  .story-button {
+    color: hsl(0, 0%, 15%);
+    font-size: 4.5rem;
+  }
+
+  #page-options-container {
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+
+  #page-options-container div {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  #page-options-container h3 {
+    color: hsl(0, 0%, 15%);
+    font-size: 4rem;
+  }
+
+  #page-options-container img {
+    max-height: 24vh;
+    max-width: 18vw;
+  }
+
+  #page-options-proceed-button {
+    z-index: 2;
   }
 
   #gamepad {
@@ -213,64 +260,6 @@ body {
   #down {
     grid-column: 2 / 3;
     grid-row: 3;
-  }
-
-/*
-   #top-border {
-    height: 4rem;
-  }
-
-  #bottom-border {
-    height: 4rem;
-  }
-
-  #right-border {
-    width: 6rem;
-  }
-
-  #left-border {
-    width: 6rem;
-  } */
-
-  #story-container p {
-    color: hsl(0, 0%, 15%);
-    font-size: 4.5rem;
-  }
-
-  .story-button {
-    color: hsl(0, 0%, 15%);
-    font-size: 4.5rem;
-  }
-
-  #page-options-container {
-    width: 100%;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-  }
-
-  #page-options-container div {
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  #page-options-container h3 {
-    color: hsl(0, 0%, 15%);
-    font-size: 4rem;
-  }
-
-  #page-options-container img {
-    max-height: 24vh;
-    max-width: 18vw;
-  }
-
-  #page-options-proceed-button {
-    z-index: 2;
   }
 
   #completion-message {
