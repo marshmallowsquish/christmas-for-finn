@@ -3,3 +3,26 @@
   margin: 0;
   box-sizing: border-box;
 }
+
+html {
+  height: 100dvh;
+  width: 100dvw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+body {
+  height: 944px;
+  width: 1850px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+canvas {
+  background-color: black;
+  aspect-ratio: 1;
+  flex-basis: 100vh;
+  flex-shrink: 1;
+}
